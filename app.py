@@ -509,9 +509,14 @@ Table orders(
 
                     elif not result.get("sql_query"):
 
-                        st.error(
-                            "No SQL query returned by the backend."
-                        )
+                        st.warning("SQL generation needs clarification.")
+
+                        st.markdown("### Explanation")
+                        st.write(result.get("explanation", "No explanation provided."))
+
+                        st.markdown("### Unresolved conditions")
+                        st.write(result.get("conditions_applied", []))
+
                         st.session_state.result = None
 
                     else:
